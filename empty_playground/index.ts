@@ -99,5 +99,25 @@ function mouseClicked() {
             currentPlayer = "🎄";
         }
     }
+
+    let winner: string = "";
+    if (leftTop !== "" && leftTop === centerTop && leftTop === rightTop) {
+        winner = leftTop;
+    } else if (leftMiddle !== "" && leftMiddle === centerMiddle && leftMiddle === rightMiddle) {
+        winner = leftMiddle;
+    } else if (leftBottom !== "" && leftBottom === centerBottom && leftBottom === rightBottom) {
+        winner = leftBottom;
+    } else if (leftTop !== "" && leftTop === leftMiddle && leftTop === leftBottom) {
+        winner = leftTop;
+    } else if (centerTop !== "" && centerTop === centerMiddle && centerTop === centerBottom) {
+        winner = centerTop;
+    } else if (rightTop !== "" && rightTop === rightMiddle && rightTop === rightBottom) {
+        winner = rightTop
+    } else if (leftTop !== "" && leftTop === centerMiddle && leftTop === rightBottom) {
+        winner = leftTop;
+    } else if (leftBottom !== "" && leftBottom === centerMiddle && leftBottom === rightTop) {
+        winner = leftBottom;
+    }
+    console.log(winner);
 }
 
