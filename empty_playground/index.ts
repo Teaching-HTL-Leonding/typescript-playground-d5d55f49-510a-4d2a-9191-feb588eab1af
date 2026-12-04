@@ -19,8 +19,11 @@ let rightMiddle: string = "";
 let leftBottom: string = "";
 let centerBottom: string = "";
 let rightBottom: string = "";
+let winner: string = "";
 
 function mouseClicked() {
+    if (winner) { return; }
+
     const isLeft: boolean = mouseX < width / 3;
     const isRight: boolean = mouseX > width * 2 / 3;
 
@@ -100,7 +103,6 @@ function mouseClicked() {
         }
     }
 
-    let winner: string = "";
     if (leftTop !== "" && leftTop === centerTop && leftTop === rightTop) {
         winner = leftTop;
     } else if (leftMiddle !== "" && leftMiddle === centerMiddle && leftMiddle === rightMiddle) {
