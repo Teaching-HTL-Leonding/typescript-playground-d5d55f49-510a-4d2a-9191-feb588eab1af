@@ -118,6 +118,8 @@ function mouseClicked() {
     } else if (leftBottom !== "" && leftBottom === centerMiddle && leftBottom === rightTop) {
         winner = leftBottom;
     }
-    console.log(winner);
+    if (winner !== "") {
+        console.log(`Winner: ${winner}`);
+    }
 }
 
