@@ -10,118 +10,54 @@ function setup() {
     line(width * 2 / 3, 0, width * 2 / 3, height);
 }
 let currentPlayer: string = "🎄";
-let leftTop: string = "";
-let centerTop: string = "";
-let rightTop: string = "";
-let leftMiddle: string = "";
-let centerMiddle: string = "";
-let rightMiddle: string = "";
-let leftBottom: string = "";
-let centerBottom: string = "";
-let rightBottom: string = "";
+let board: string[] = ["", "", "", "", "", "", "", "", ""];
 let winner: string = "";
 
 function mouseClicked() {
     if (winner) { return; }
 
-    const isLeft: boolean = mouseX < width / 3;
-    const isRight: boolean = mouseX > width * 2 / 3;
+    if (mouseX < 0 || mouseX >= width || mouseY < 0 || mouseY >= height) { return; }
 
-    const isTop: boolean = mouseY < height / 3;
-    const isBottom: boolean = mouseY > height * 2 / 3;
+    const col: number = Math.floor(mouseX / (width / 3));
+    const row: number = Math.floor(mouseY / (height / 3));
+    const index: number = row * 3 + col;
 
-    let somethingHasChanged: boolean = false;
+    if (board[index]) { return; }
 
+    board[index] = currentPlayer;
     textSize(100);
     textAlign(CENTER, CENTER);
-    if (isLeft) {
-        if (isTop) {
-            if (leftTop === "") {
-                text(currentPlayer, 0, 0, width / 3, height / 3);
-                leftTop = currentPlayer;
-                somethingHasChanged = true;
-            }
-        } else if (isBottom) {
-            if (leftBottom === "") {
-                text(currentPlayer, 0, height * 2 / 3, width / 3, height / 3);
-                leftBottom = currentPlayer;
-                somethingHasChanged = true;
-            }
-        } else {
-            if (leftMiddle === "") {
-                text(currentPlayer, 0, height / 3, width / 3, height / 3);
-                leftMiddle = currentPlayer;
-                somethingHasChanged = true;
-            }
-        }
-    } else if (isRight) {
-        if (isTop) {
-            if (rightTop === "") {
-                text(currentPlayer, width * 2 / 3, 0, width / 3, height / 3);
-                rightTop = currentPlayer;
-                somethingHasChanged = true;
-            }
-        } else if (isBottom) {
-            if (rightBottom === "") {
-                text(currentPlayer, width * 2 / 3, height * 2 / 3, width / 3, height / 3);
-                rightBottom = currentPlayer;
-                somethingHasChanged = true;
-            }
-        } else {
-            if (rightMiddle === "") {
-                text(currentPlayer, width * 2 / 3, height / 3, width / 3, height / 3);
-                rightMiddle = currentPlayer;
-                somethingHasChanged = true;
-            }
-        }
+    text(currentPlayer, col * width / 3, row * height / 3, width / 3, height / 3);
+
+    if (currentPlayer === "🎄") {
+        currentPlayer = "🎁";
     } else {
-        if (isTop) {
-            if (centerTop === "") {
-                text(currentPlayer, width / 3, 0, width / 3, height / 3);
-                centerTop = currentPlayer;
-                somethingHasChanged = true;
-            }
-        } else if (isBottom) {
-            if (centerBottom === "") {
-                text(currentPlayer, width / 3, height * 2 / 3, width / 3, height / 3);
-                centerBottom = currentPlayer;
-                somethingHasChanged = true;
-            }
-        } else {
-            if (centerMiddle === "") {
-                text(currentPlayer, width / 3, height / 3, width / 3, height / 3);
-                centerMiddle = currentPlayer;
-                somethingHasChanged = true;
-            }
-        }
-    }
-    if (somethingHasChanged) {
-        if (currentPlayer === "🎄") {
-            currentPlayer = "🎁";
-        } else {
-            currentPlayer = "🎄";
-        }
+        currentPlayer = "🎄";
     }
 
-    if (leftTop !== "" && leftTop === centerTop && leftTop === rightTop) {
-        winner = leftTop;
-    } else if (leftMiddle !== "" && leftMiddle === centerMiddle && leftMiddle === rightMiddle) {
-        winner = leftMiddle;
-    } else if (leftBottom !== "" && leftBottom === centerBottom && leftBottom === rightBottom) {
-        winner = leftBottom;
-    } else if (leftTop !== "" && leftTop === leftMiddle && leftTop === leftBottom) {
-        winner = leftTop;
-    } else if (centerTop !== "" && centerTop === centerMiddle && centerTop === centerBottom) {
-        winner = centerTop;
-    } else if (rightTop !== "" && rightTop === rightMiddle && rightTop === rightBottom) {
-        winner = rightTop
-    } else if (leftTop !== "" && leftTop === centerMiddle && leftTop === rightBottom) {
-        winner = leftTop;
-    } else if (leftBottom !== "" && leftBottom === centerMiddle && leftBottom === rightTop) {
-        winner = leftBottom;
+    if (board[0] !== "" && board[0] === board[1] && board[0] === board[2]) {
+        winner = board[0];
+    } else if (board[3] !== "" && board[3] === board[4] && board[3] === board[5]) {
+        winner = board[3];
+    } else if (board[6] !== "" && board[6] === board[7] && board[6] === board[8]) {
+        winner = board[6];
+    } else if (board[0] !== "" && board[0] === board[3] && board[0] === board[6]) {
+        winner = board[0];
+    } else if (board[1] !== "" && board[1] === board[4] && board[1] === board[7]) {
+        winner = board[1];
+    } else if (board[2] !== "" && board[2] === board[5] && board[2] === board[8]) {
+        winner = board[2]
+    } else if (board[0] !== "" && board[0] === board[4] && board[0] === board[8]) {
+        winner = board[0];
+    } else if (board[6] !== "" && board[6] === board[4] && board[6] === board[2]) {
+        winner = board[6];
     }
-    if (winner !== "") {
-        console.log(`Winner: ${winner}`);
+
+    if (winner) {
+        textSize(80);
+        text(`${winner} gewinnt!`, 0, 0, width, height);
+    } else if (!board.includes("")) {
+        textSize(80);
+        text("Unentschieden!", 0, 0, width, height);
     }
 }
-
