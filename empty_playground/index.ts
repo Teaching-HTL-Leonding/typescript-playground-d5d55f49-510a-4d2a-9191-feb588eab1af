@@ -1,63 +1,72 @@
+let board: boolean[] = [true, true, true, true, true, true, true, true, true];
+
+
 function setup() {
     createCanvas(600, 600);
     background("black");
 
-    stroke("yellow");
-    strokeWeight(2);
-    line(0, height / 3, width, height / 3);
-    line(0, height * 2 / 3, width, height * 2 / 3);
-    line(width / 3, 0, width / 3, height);
-    line(width * 2 / 3, 0, width * 2 / 3, height);
+    lamps(0, 0);
+    lamps(0, 1);
+    lamps(1, 0);
+    lamps(1, 1);
+    lamps(2, 1);
+    lamps(1, 2);
+    lamps(2, 2);
+    lamps(0, 2);
+    lamps(2, 0);
 }
-let currentPlayer: string = "🎄";
-let board: string[] = ["", "", "", "", "", "", "", "", ""];
-let winner: string = "";
+
+function lamps(col: number, row: number) {
+
+    const index: number = row * 3 + col;
+
+    stroke("black");
+    strokeWeight(10);
+
+    if (board[index]) {
+        fill("yellow");
+    } else {
+        fill("grey");
+    }
+    rect(col * width / 3, row * height / 3, width / 3, height / 3);
+}
 
 function mouseClicked() {
-    if (winner) { return; }
+
+    if (!board.includes(true)) { return; }
 
     if (mouseX < 0 || mouseX >= width || mouseY < 0 || mouseY >= height) { return; }
 
     const col: number = Math.floor(mouseX / (width / 3));
     const row: number = Math.floor(mouseY / (height / 3));
+
+    toggle(col, row);
+    toggle(col - 1, row);
+    toggle(col, row - 1);
+    toggle(col + 1, row);
+    toggle(col, row + 1);
+
+    textSize(80);   
+    textAlign(CENTER, CENTER);
+    fill("yellow");
+
+    if (!board.includes(true)) {
+        text("You won", 0, 0, width, height);
+    }
+
+}
+
+function toggle(col: number, row: number) {
+
+    if (col < 0 || col > 2 || row < 0 || row > 2) { return; }
+
     const index: number = row * 3 + col;
 
-    if (board[index]) { return; }
-
-    board[index] = currentPlayer;
-    textSize(100);
-    textAlign(CENTER, CENTER);
-    text(currentPlayer, col * width / 3, row * height / 3, width / 3, height / 3);
-
-    if (currentPlayer === "🎄") {
-        currentPlayer = "🎁";
+    if (board[index]) {
+        board[index] = false;
     } else {
-        currentPlayer = "🎄";
+        board[index] = true;
     }
+    lamps(col, row);
 
-    if (board[0] !== "" && board[0] === board[1] && board[0] === board[2]) {
-        winner = board[0];
-    } else if (board[3] !== "" && board[3] === board[4] && board[3] === board[5]) {
-        winner = board[3];
-    } else if (board[6] !== "" && board[6] === board[7] && board[6] === board[8]) {
-        winner = board[6];
-    } else if (board[0] !== "" && board[0] === board[3] && board[0] === board[6]) {
-        winner = board[0];
-    } else if (board[1] !== "" && board[1] === board[4] && board[1] === board[7]) {
-        winner = board[1];
-    } else if (board[2] !== "" && board[2] === board[5] && board[2] === board[8]) {
-        winner = board[2]
-    } else if (board[0] !== "" && board[0] === board[4] && board[0] === board[8]) {
-        winner = board[0];
-    } else if (board[6] !== "" && board[6] === board[4] && board[6] === board[2]) {
-        winner = board[6];
-    }
-
-    if (winner) {
-        textSize(80);
-        text(`${winner} gewinnt!`, 0, 0, width, height);
-    } else if (!board.includes("")) {
-        textSize(80);
-        text("Unentschieden!", 0, 0, width, height);
-    }
 }
