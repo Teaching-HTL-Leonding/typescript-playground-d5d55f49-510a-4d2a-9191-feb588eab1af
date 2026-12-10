@@ -31,7 +31,7 @@ function mouseClicked() {
     let winner: string = "";
     let kind1: string = "";
     let kind2: string = "";
-    
+
     const col: number = floor(mouseX / (width / 3));
 
     if (mouseX < 0 || mouseX >= width || mouseY < 0 || mouseY >= height) { return; }
@@ -58,23 +58,23 @@ function mouseClicked() {
             kind2 = "📃";
         }
         currentPlayer = "";
-        if (kind1 === kind2) {
-            winner = "Unentschieden";
-        } else if (kind1 === "🪨" && kind2 === "✂️") {
-            winner = kind1;
-        } else if (kind1 === "✂️" && kind2 === "🪨") {
-            winner = kind2;
-        } else if (kind1 === "✂️" && kind2 === "📃") {
-            winner = kind1;
-        } else if (kind1 === "📃" && kind2 === "✂️") {
-            winner = kind2;
-        } else if (kind1 === "📃" && kind2 === "🪨") {
-            winner = kind1;
-        } else if (kind1 === "🪨" && kind2 === "📃") {
-            winner = kind2;
-        }
+    }
+    if (kind1 === kind2) {
+        winner = "Unentschieden";
+    } else if (kind1 === "🪨" && kind2 === "✂️") {
+        winner = kind1;
+    } else if (kind1 === "✂️" && kind2 === "🪨") {
+        winner = kind2;
+    } else if (kind1 === "✂️" && kind2 === "📃") {
+        winner = kind1;
+    } else if (kind1 === "📃" && kind2 === "✂️") {
+        winner = kind2;
+    } else if (kind1 === "📃" && kind2 === "🪨") {
+        winner = kind1;
+    } else if (kind1 === "🪨" && kind2 === "📃") {
+        winner = kind2;
     }
 
-    
+    console.log(winner);
 
 }
