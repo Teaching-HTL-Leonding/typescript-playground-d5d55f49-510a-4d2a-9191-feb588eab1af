@@ -13,6 +13,7 @@ function setup() {
 
 function mouseClicked() {
 
+    if (mouseX < 0 || mouseX >= width || height < 0 || height >= height * 2 / 3) { return; }
     if (winner || tries === 0) { return; }
 
     const col: number = floor(mouseX / (width / 3));
