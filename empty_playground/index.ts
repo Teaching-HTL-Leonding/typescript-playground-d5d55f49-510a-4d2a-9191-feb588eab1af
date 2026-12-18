@@ -1,96 +1,91 @@
-let player: number = 0;
-let guesser: number = 0;
-let numberSet: boolean = false;
-let winner: string = "";
-let tries: number = 5;
+type Snowflake = { x: number, y: number, speed: number, size: number };
 
-function setup() {
-    createCanvas(600, 400);
+const CANVAS_SIZE: number = 700;
+const SNOWFLAKE_COUNT: number = 70;
+const TREE_COUNT: number = 7;
+const TREE_WIDTH: number = 80;
+const TREE_HEIGHT: number = 110;
+const TREE_SPACING: number = 95;
+const TREE_LEFT_MARGIN: number = 10;
+
+const snowflakes: Snowflake[] = [];
+
+function setup(): void {
+    createCanvas(CANVAS_SIZE, CANVAS_SIZE);
+
+    for (let i: number = 0; i < SNOWFLAKE_COUNT; i++) {
+        const snowflake: Snowflake = {
+            x: random(width),
+            y: random(height),
+            speed: random(1, 3),
+            size: random(3, 7)
+        };
+
+        snowflakes.push(snowflake);
+    }
+}
+
+function draw(): void {
+    background("midnightblue");
+
+    for (let i: number = 0; i < TREE_COUNT; i++) {
+        const treeX: number = i * TREE_SPACING + TREE_LEFT_MARGIN;
+        const treeY: number = height - TREE_HEIGHT;
+
+        drawTree(treeX, treeY);
+    }
+
+    for (const snowflake of snowflakes) {
+        snowflake.y = snowflake.y + snowflake.speed;
+
+        if (snowflake.y > height) {
+            snowflake.y = 0;
+            snowflake.x = random(width);
+        }
+
+        fill("white");
+        noStroke();
+        ellipse(snowflake.x, snowflake.y, snowflake.size, snowflake.size);
+    }
+}
+
+/** Draws one decorated tree at the given position. */
+function drawTree(x: number, y: number): void {
+    push();
+    translate(x, y);
+
     noStroke();
-    drawBoard();
-    showText("Enter your number!");
-}
+    fill("forestgreen");
+    triangle(20, 30, 60, 30, 40, 0);
+    triangle(10, 60, 70, 60, 40, 10);
+    triangle(0, 90, 80, 90, 40, 30);
 
-function mouseClicked() {
+    fill("brown");
+    rect(30, 90, 20, 20);
 
-    if (mouseX < 0 || mouseX >= width || height < 0 || height >= height * 2 / 3) { return; }
-    if (winner || tries === 0) { return; }
-
-    const col: number = floor(mouseX / (width / 3));
-
-    if (!numberSet) {
-        if (col === 1) {
-            numberSet = true;
-            showText("Guess the number!");
-        } else {
-            player = player + counting(col, player);
-            showText(`Nummer: ${player}`);
-        }
-    } else if (numberSet) {
-        guesser = guesser + counting(col, guesser);
-        showText(`Nummer: ${guesser}`);
-
-        if (col === 1) {
-            if (calc(player, guesser) === "Gewonnen!") {
-                winner = "guesser";
-            } else {
-                showText(`Nummer ${calc(player, guesser)} ${guesser}`);
-                tries--;
-            }
-        }
-    }
-
-    if (winner) {
-        showText("Gewonnen!");
-    }
-
-    if (tries === 0) {
-        showText("You took too many tries");
-    }
-}
-
-function drawBoard() {
-    background("white");
     fill("red");
-    rect(0, 0, width / 3, height * 2 / 3);
-    fill("blue");
-    rect(width / 3, 0, width / 3, height * 2 / 3);
-    fill("green");
-    rect(width * 2 / 3, 0, width / 3, height * 2 / 3);
+    ellipse(25, 40, 8, 8);
 
-    textSize(80);
-    textAlign(CENTER, CENTER);
-    fill("black");
-    text("-", 0, 0, width / 3, height * 2 / 3);
-    text("OK", width / 3, 0, width / 3, height * 2 / 3);
-    text("+", width * 2 / 3, 0, width / 3, height * 2 / 3);
-}
+    fill("yellow");
+    ellipse(50, 60, 8, 8);
 
-function showText(msg: string) {
-    fill("white");
-    rect(0, height * 2 / 3, width, height / 3);
-    fill("black");
-    textSize(50);
-    textAlign(CENTER, CENTER);
-    text(msg, 0, height * 2 / 3, width, height / 3);
-}
+    fill("deepskyblue");
+    ellipse(35, 75, 8, 8);
 
-function counting(col: number, p: number) {
-    if (col === 0 && p !== 0) {
-        return -1;
-    } else if (col === 2) {
-        return +1;
-    } else {
-        return 0;
-    }
-}
+    fill("orange");
+    ellipse(40, 25, 8, 8);
 
-function calc(a: number, b: number) {
-    if (a === b) {
-        return "Gewonnen!";
-    } else if (a < b) {
-        return "kleiner";
-    } else if (a > b) {
-        return "größer";
-    }
+    fill("hotpink");
+    ellipse(18, 55, 8, 8);
+
+    fill("gold");
+    ellipse(62, 45, 8, 8);
+
+    fill("violet");
+    ellipse(48, 80, 8, 8);
+
+    fill("cyan");
+    ellipse(30, 68, 8, 8);
+
+    pop();
 }
